@@ -59,7 +59,7 @@ mean = np.mean(X_train_raw, axis=0)
 std = np.std(X_train_raw, axis=0)
 
 X_train = (X_train_raw - mean) / std
-X_test = (X_test_raw - mean) / std  # Używamy parametrów z train!
+X_test = (X_test_raw - mean) / std
 
 
 
@@ -142,7 +142,7 @@ class NeuralNetwork:
             output = self.forward(X)
             self.backward(X, y, output)
             if epoch % 200 == 0:
-                # Strata BCE - teraz zgodna z gradientem
+                #Strata BCE
                 loss = -np.mean(y * np.log(output + 1e-8) + (1 - y) * np.log(1 - output + 1e-8))
                 print(f"Epoch {epoch}, Loss: {loss:.4f}")
 
